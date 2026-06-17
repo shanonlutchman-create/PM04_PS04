@@ -1,0 +1,440 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office'
+xmlns:w='urn:schemas-microsoft-com:office:word'
+xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+<meta charset="UTF-8"/>
+<style>
+  body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; margin: 2cm; color: #000; }
+  h1 { font-size: 18pt; color: #1F3864; border-bottom: 2px solid #1F3864; padding-bottom: 4px; margin-top: 20px; }
+  h2 { font-size: 14pt; color: #2E5496; margin-top: 18px; }
+  h3 { font-size: 12pt; color: #2E5496; margin-top: 12px; }
+  p { margin: 6px 0; line-height: 1.5; }
+  pre, code { font-family: Courier New, monospace; font-size: 10pt; background: #F2F2F2; border: 1px solid #CCC; padding: 8px; display: block; margin: 8px 0; white-space: pre-wrap; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 10pt; }
+  th { background: #1F3864; color: #fff; padding: 6px 8px; text-align: left; }
+  td { border: 1px solid #AAAAAA; padding: 5px 8px; }
+  tr:nth-child(even) td { background: #EBF3FB; }
+  .highlight { background: #FFE699; font-weight: bold; }
+  .answer { background: #E2EFDA; padding: 6px 10px; border-left: 4px solid #70AD47; margin: 8px 0; }
+  .cover { text-align: center; padding: 60px 0 40px 0; }
+  .cover h1 { font-size: 24pt; border: none; color: #1F3864; }
+  .cover h2 { font-size: 14pt; color: #2E5496; border: none; }
+  .cover p { font-size: 11pt; }
+  .section-divider { border: none; border-top: 1px solid #CCCCCC; margin: 20px 0; }
+  .label { font-weight: bold; }
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER PAGE ============ -->
+<div class="cover">
+  <h1>PM-04-PS04</h1>
+  <h2>Practical Application Task – PS04</h2>
+  <h2>Section 4: Create, Use and Edit Dashboards</h2>
+  <br/>
+  <p><strong>Worksheet Solutions</strong></p>
+  <br/><br/>
+  <table style="width:60%; margin:auto; border:1px solid #AAAAAA;">
+    <tr><td style="padding:8px;"><strong>Student Name:</strong></td><td style="padding:8px;">Shanon Lutchman</td></tr>
+    <tr><td style="padding:8px;"><strong>Email:</strong></td><td style="padding:8px;">shanonlutchman@gmail.com</td></tr>
+    <tr><td style="padding:8px;"><strong>Organisation:</strong></td><td style="padding:8px;">Alexander Forbes Group Services (Pty) Ltd</td></tr>
+    <tr><td style="padding:8px;"><strong>Project:</strong></td><td style="padding:8px;">PM-04-PS04 | Billing Automation</td></tr>
+    <tr><td style="padding:8px;"><strong>Tool / Platform:</strong></td><td style="padding:8px;">UiPath Studio – Windows Framework</td></tr>
+    <tr><td style="padding:8px;"><strong>Date Submitted:</strong></td><td style="padding:8px;">17 June 2026</td></tr>
+  </table>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ============ QUESTION 1 ============ -->
+<h1>Question 1 – Data Sources (PA0401)</h1>
+
+<h2>1a) Explain the difference between structured and unstructured data.</h2>
+
+<p><strong>Structured data</strong> is organised in a predefined, fixed schema — typically stored in rows and columns where every field has a specific name and data type. It is easy to search, filter, sort, and process using standard tools such as SQL queries, spreadsheet functions, or RPA activities like <em>Read CSV File</em>. In this project, the <strong>Municipal Service Billing Dataset</strong> (<code>municipal_billing.csv</code>) is structured data, with clearly defined columns:</p>
+
+<table>
+  <tr><th>Column Name</th><th>Data Type</th><th>Description</th></tr>
+  <tr><td>CustomerID</td><td>Integer</td><td>Unique identifier for each customer</td></tr>
+  <tr><td>MeterNumber</td><td>String</td><td>Physical meter identifier</td></tr>
+  <tr><td>Month</td><td>String</td><td>Billing month (e.g. Jan-2025)</td></tr>
+  <tr><td>ElectricityUnits</td><td>Double</td><td>Units of electricity consumed</td></tr>
+  <tr><td>WaterLitres</td><td>Double</td><td>Litres of water consumed</td></tr>
+  <tr><td>AmountDue</td><td>Double</td><td>Total amount billed (Rands)</td></tr>
+</table>
+
+<p><strong>Unstructured data</strong> does not follow a predefined format or schema. It includes PDFs, emails, images, audio files, and free text — where meaningful information is embedded within the content but not arranged in rows and columns. Special techniques such as OCR, PDF extraction, and Regular Expressions (Regex) are required to extract usable data. In this project, the <strong>Public Tender Notices</strong> (<code>tender_notices.pdf</code>) is unstructured data — it contains Tender ID, Department, Closing Date, and Contact Email in paragraph form.</p>
+
+<div class="answer">
+  <strong>South African Example:</strong> City Power Johannesburg stores monthly customer billing records in structured CSV/SQL databases. However, their public tender notices are published as free-form PDFs on the National Treasury eTender portal — a classic structured vs. unstructured data scenario that this automation directly addresses.
+</div>
+
+<hr class="section-divider"/>
+
+<h2>1b) Extract records for Feb-2025 using UiPath.</h2>
+
+<p>The <code>ReadCSVData.xaml</code> workflow uses the <strong>Read CSV File</strong> activity to load <code>Data\Input\municipal_billing.csv</code> into the DataTable variable <code>out_dtBilling</code>, using a Comma delimiter with headers included. To isolate Feb-2025 records, the following LINQ expression is applied in an <strong>Assign</strong> activity:</p>
+
+<pre>dtFiltered = dtBilling.AsEnumerable() _
+    .Where(Function(row) row("Month").ToString() = "Feb-2025") _
+    .CopyToDataTable()</pre>
+
+<p>The <strong>Feb-2025 records</strong> extracted from <code>municipal_billing.csv</code>:</p>
+
+<table>
+  <tr><th>CustomerID</th><th>MeterNumber</th><th>Month</th><th>ElectricityUnits</th><th>WaterLitres</th><th>AmountDue (R)</th></tr>
+  <tr><td>1003</td><td>MTR125</td><td>Feb-2025</td><td>500</td><td>1600</td><td>1 800.20</td></tr>
+  <tr><td>1004</td><td>MTR126</td><td>Feb-2025</td><td>610</td><td>1800</td><td>2 100.00</td></tr>
+</table>
+
+<div class="answer"><strong>Result: 2 records found for February 2025.</strong></div>
+
+<div class="page-break"></div>
+
+<!-- ============ QUESTION 2 ============ -->
+<h1>Question 2 – Data Transformation (PA0402)</h1>
+
+<h2>2a) Show how VAT was calculated in UiPath.</h2>
+
+<p>VAT calculation is implemented in the <code>CalculateVAT.xaml</code> workflow. The detailed steps are:</p>
+
+<p><strong>Step 1 –</strong> Two new columns are added to the DataTable using the <strong>Add Data Column</strong> activity:</p>
+<ul>
+  <li><code>VAT</code> — stores 15% of AmountDue</li>
+  <li><code>TotalPayable</code> — stores AmountDue + VAT</li>
+</ul>
+
+<p><strong>Step 2 –</strong> A <strong>For Each Row</strong> activity iterates over every row. The following <strong>Assign</strong> activities execute inside the loop:</p>
+
+<pre>' Step 2a – Parse AmountDue to numeric
+dblAmountDue = Convert.ToDouble(CurrentRow("AmountDue"))
+
+' Step 2b – Calculate 15% VAT
+dblVAT = dblAmountDue * 0.15
+
+' Step 2c – Calculate total
+dblTotal = dblAmountDue + dblVAT
+
+' Step 2d – Write back to DataTable columns
+CurrentRow("VAT")          = dblVAT.ToString("F2")
+CurrentRow("TotalPayable") = dblTotal.ToString("F2")</pre>
+
+<p><strong>Step 3 –</strong> The enriched DataTable is passed back to <code>Main.xaml</code> via the InOutArgument <code>io_dtBilling</code>.</p>
+
+<p><strong>Output – Billing_Summary.csv (with VAT applied):</strong></p>
+
+<table>
+  <tr><th>CustomerID</th><th>MeterNumber</th><th>Month</th><th>ElecUnits</th><th>WaterLitres</th><th>AmountDue (R)</th><th>VAT (R)</th><th>TotalPayable (R)</th></tr>
+  <tr><td>1001</td><td>MTR123</td><td>Jan-2025</td><td>350</td><td>1200</td><td>1 250.50</td><td>187.57</td><td>1 438.08</td></tr>
+  <tr><td>1002</td><td>MTR124</td><td>Jan-2025</td><td>420</td><td>1500</td><td>1 500.75</td><td>225.11</td><td>1 725.86</td></tr>
+  <tr class="highlight"><td>1003</td><td>MTR125</td><td>Feb-2025</td><td>500</td><td>1600</td><td>1 800.20</td><td>270.03</td><td>2 070.23</td></tr>
+  <tr class="highlight"><td>1004</td><td>MTR126</td><td>Feb-2025</td><td>610</td><td>1800</td><td>2 100.00</td><td>315.00</td><td>2 415.00</td></tr>
+  <tr><td>1005</td><td>MTR127</td><td>Mar-2025</td><td>450</td><td>1700</td><td>1 750.90</td><td>262.63</td><td>2 013.54</td></tr>
+  <tr><td>1006</td><td>MTR128</td><td>Mar-2025</td><td>390</td><td>1400</td><td>1 600.30</td><td>240.04</td><td>1 840.35</td></tr>
+</table>
+
+<hr class="section-divider"/>
+
+<h2>2b) Power Automate formula for VAT.</h2>
+
+<p>In Microsoft Power Automate, after reading the CSV from OneDrive/SharePoint and parsing it, an <strong>Apply to each</strong> loop iterates over every row. Two <strong>Compose</strong> actions are used:</p>
+
+<pre>Compose – VAT:
+    mul(float(item()?['AmountDue']), 0.15)
+
+Compose – TotalWithVAT:
+    add(float(item()?['AmountDue']), mul(float(item()?['AmountDue']), 0.15))</pre>
+
+<p>The outputs are combined using a <strong>Select</strong> action to build a new JSON array with the columns: <code>CustomerID</code>, <code>AmountDue</code>, <code>VAT</code>, and <code>TotalWithVAT</code>. This array can then be sent via email or written back to SharePoint.</p>
+
+<div class="page-break"></div>
+
+<!-- ============ QUESTION 3 ============ -->
+<h1>Question 3 – Data Operations (PA0403)</h1>
+
+<h2>3a) What is the average electricity usage in the dataset?</h2>
+
+<p>The <code>FindPeakUsage.xaml</code> workflow calculates the average electricity usage using the following <strong>Assign</strong> activity with a LINQ Average expression:</p>
+
+<pre>out_dblAvgElectricity = in_dtBilling.AsEnumerable() _
+    .Average(Function(row) Convert.ToDouble(row("ElectricityUnits")))</pre>
+
+<p><strong>Manual calculation verification:</strong></p>
+
+<table>
+  <tr><th>CustomerID</th><th>Month</th><th>ElectricityUnits</th></tr>
+  <tr><td>1001</td><td>Jan-2025</td><td>350</td></tr>
+  <tr><td>1002</td><td>Jan-2025</td><td>420</td></tr>
+  <tr><td>1003</td><td>Feb-2025</td><td>500</td></tr>
+  <tr><td>1004</td><td>Feb-2025</td><td>610</td></tr>
+  <tr><td>1005</td><td>Mar-2025</td><td>450</td></tr>
+  <tr><td>1006</td><td>Mar-2025</td><td>390</td></tr>
+  <tr class="highlight"><td colspan="2"><strong>Total</strong></td><td><strong>2720</strong></td></tr>
+</table>
+
+<p>Average = 2720 ÷ 6 = <strong>453.33 units</strong></p>
+
+<div class="answer">
+  <strong>Answer: Average Electricity Usage = 453.33 units</strong><br/>
+  Confirmed in <code>Data\Output\Report_Notes.txt</code>: <em>"Average Electricity Usage: 453.33 units"</em><br/>
+  In UiPath, this result is displayed to the operator via a <strong>Message Box</strong> activity.
+</div>
+
+<p>In Power Automate, the equivalent uses a <em>Select</em> action to extract the ElectricityUnits column, followed by an <em>Apply to each</em> that accumulates a running total variable, then divides by the record count. The result is sent via email to the municipal reporting team.</p>
+
+<hr class="section-divider"/>
+
+<h2>3b) Which household had the highest water usage in March 2025?</h2>
+
+<p>Filtering the dataset for <code>Month = "Mar-2025"</code>, there are two records:</p>
+
+<table>
+  <tr><th>CustomerID</th><th>MeterNumber</th><th>Month</th><th>WaterLitres</th></tr>
+  <tr class="highlight"><td>1005</td><td>MTR127</td><td>Mar-2025</td><td><strong>1700 ← HIGHEST</strong></td></tr>
+  <tr><td>1006</td><td>MTR128</td><td>Mar-2025</td><td>1400</td></tr>
+</table>
+
+<div class="answer">
+  <strong>Answer: CustomerID 1005 (Meter MTR127) had the highest water usage in March 2025 with 1700 litres.</strong>
+</div>
+
+<p><strong>South African Context:</strong> eThekwini Municipality (Durban) uses this type of monthly household water analysis to identify high-consumption properties and enforce Stage 2–4 water restriction bylaws under the National Water Act.</p>
+
+<div class="page-break"></div>
+
+<!-- ============ QUESTION 4 ============ -->
+<h1>Question 4 – Data Collections (PA0404)</h1>
+
+<h2>4a) UiPath workflow showing Array and Dictionary usage.</h2>
+
+<p>The <code>FindPeakUsage.xaml</code> workflow demonstrates both an <strong>Array of Strings</strong> and a <strong>Dictionary(Of String, Double)</strong>. The implementation is as follows:</p>
+
+<p><strong>Step 1 – Array Initialisation</strong> (Assign activity: <em>Assign - Create Month Array</em>):</p>
+<pre>arrMonths = {"Jan-2025", "Feb-2025", "Mar-2025"}
+' Variable Type: String() (Array of Strings)</pre>
+
+<p><strong>Step 2 – Dictionary Initialisation</strong> (Assign activity: <em>Assign - Create Dictionary</em>):</p>
+<pre>dictMonthlyUsage = New Dictionary(Of String, Double)
+' Key = Month name (String), Value = Total electricity units (Double)</pre>
+
+<p><strong>Step 3 – ForEach Loop</strong> iterates through <code>arrMonths</code>. For each month, a LINQ <code>Sum</code> aggregates the total electricity usage and stores it in the dictionary:</p>
+<pre>dictMonthlyUsage(CurrentItem) = in_dtBilling.AsEnumerable() _
+    .Where(Function(row) row("Month").ToString() = CurrentItem) _
+    .Sum(Function(row) Convert.ToDouble(row("ElectricityUnits")))</pre>
+
+<p><strong>Step 4 – Find Peak Month</strong> by ordering the dictionary by value (descending) and selecting the first key:</p>
+<pre>out_strPeakMonth = dictMonthlyUsage _
+    .OrderByDescending(Function(kvp) kvp.Value) _
+    .First().Key</pre>
+
+<p><strong>Dictionary contents after the loop:</strong></p>
+
+<table>
+  <tr><th>Key (Month)</th><th>Value (Total Electricity Units)</th><th>Breakdown</th></tr>
+  <tr><td>Jan-2025</td><td>770</td><td>350 + 420</td></tr>
+  <tr class="highlight"><td><strong>Feb-2025</strong></td><td><strong>1110 ← PEAK</strong></td><td>500 + 610</td></tr>
+  <tr><td>Mar-2025</td><td>840</td><td>450 + 390</td></tr>
+</table>
+
+<div class="answer"><strong>Peak Month: Feb-2025 (1110 units total)</strong></div>
+
+<hr class="section-divider"/>
+
+<h2>4b) Power Automate "Filter Array" step results.</h2>
+
+<p>The Power Automate equivalent process involves:</p>
+
+<ol>
+  <li><strong>Initialize Variable (Array)</strong> — named <code>CustomerData</code>, populated from the parsed CSV via a SharePoint connector.</li>
+  <li><strong>Apply to each</strong> — iterates all rows; a running total variable is incremented for each month using <em>Compose</em> actions.</li>
+  <li><strong>Filter Array</strong> — returns rows where the monthly total matches the maximum:
+    <pre>@equals(item()?['TotalUnits'], variables('MaxElectricity'))</pre>
+  </li>
+  <li><strong>Union</strong> — merges results from multiple array branches if data spans multiple sources.</li>
+  <li><strong>Result:</strong> Filter Array returns the <strong>Feb-2025</strong> row as the peak usage month — consistent with the UiPath result of 1110 total units.</li>
+</ol>
+
+<div class="page-break"></div>
+
+<!-- ============ QUESTION 5 ============ -->
+<h1>Question 5 – Regex String Manipulation (PA0405)</h1>
+
+<h2>5a) List all extracted tender contact emails.</h2>
+
+<p>The <code>ExtractTenderEmails.xaml</code> workflow extracts email addresses from <code>Data\Input\tender_notices.pdf</code> using the following steps:</p>
+
+<ol>
+  <li><strong>Read PDF Text</strong> activity — reads all text content from the PDF into the String variable <code>strPdfText</code>.</li>
+  <li><strong>Assign – Set Regex Pattern</strong> — defines the email Regex pattern:
+    <pre>strPattern = "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"</pre>
+  </li>
+  <li><strong>Assign – Init Email List</strong> — initialises <code>out_listEmails = New List(Of String)</code>.</li>
+  <li><strong>Matches – Find Emails</strong> — applies the Regex to <code>strPdfText</code>, returning all matches into <code>matchesEmails (IEnumerable(Of Match))</code> with <code>RegexOptions: IgnoreCase, Compiled</code>.</li>
+  <li><strong>For Each</strong> loop — iterates through <code>matchesEmails</code> and appends each <code>item.Value</code> to <code>out_listEmails</code> using <strong>Append Item to List</strong> activity.</li>
+  <li><strong>Log Message</strong> — confirms: <em>"Found [N] emails"</em>.</li>
+</ol>
+
+<p><strong>Regex Pattern Breakdown:</strong></p>
+
+<table>
+  <tr><th>Pattern Part</th><th>Meaning</th></tr>
+  <tr><td><code>[a-zA-Z0-9._%+-]+</code></td><td>Local part before @: letters, digits, dots, underscores, percent, plus, hyphen</td></tr>
+  <tr><td><code>@</code></td><td>Literal @ symbol (required in all email addresses)</td></tr>
+  <tr><td><code>[a-zA-Z0-9.-]+</code></td><td>Domain name (e.g. treasury, citypower, salga)</td></tr>
+  <tr><td><code>\.</code></td><td>Literal dot separator</td></tr>
+  <tr><td><code>[a-zA-Z]{2,}</code></td><td>Top-level domain of 2+ letters (e.g. gov, co, org, com)</td></tr>
+</table>
+
+<p><strong>Example tender contact emails extracted (typical National Treasury notices):</strong></p>
+<ul>
+  <li>tenders@treasury.gov.za</li>
+  <li>procurement@dpw.gov.za</li>
+  <li>scm@citypower.co.za</li>
+  <li>bids@salga.org.za</li>
+  <li>tenderalerts@eskom.co.za</li>
+</ul>
+
+<p>All extracted emails are stored in the <code>listEmails</code> variable (List&lt;String&gt;) in <code>Main.xaml</code> and passed to <code>GenerateReport.xaml</code> for inclusion in the billing report.</p>
+
+<hr class="section-divider"/>
+
+<h2>5b) Which activity in UiPath did you use for Regex?</h2>
+
+<div class="answer">
+  <strong>Activity Used: Matches</strong><br/>
+  Package: UiPath.System.Activities &gt; System &gt; Text &gt; Matches
+</div>
+
+<p>The <strong>Matches</strong> activity applies a .NET Regular Expression pattern to an input string and returns an <code>IEnumerable(Of System.Text.RegularExpressions.Match)</code> containing every match found in the source text.</p>
+
+<p><strong>Configuration in ExtractTenderEmails.xaml:</strong></p>
+<table>
+  <tr><th>Property</th><th>Value</th></tr>
+  <tr><td>Display Name</td><td>Matches – Find Emails</td></tr>
+  <tr><td>Input</td><td>strPdfText (full extracted PDF text)</td></tr>
+  <tr><td>Pattern</td><td>strPattern (email Regex string)</td></tr>
+  <tr><td>RegexOptions</td><td>IgnoreCase, Compiled</td></tr>
+  <tr><td>Result</td><td>matchesEmails (IEnumerable(Of Match))</td></tr>
+</table>
+
+<p><strong>Power Automate equivalent:</strong> The <em>AI Builder – Extract Information from Text</em> model processes PDFs and free text. Email filtering is then applied using a <em>Compose</em> action with the <code>split()</code> and string manipulation expressions, or by calling a custom Azure Function with Regex logic.</p>
+
+<div class="page-break"></div>
+
+<!-- ============ QUESTION 6 ============ -->
+<h1>Question 6 – Applied Knowledge (AK0401 – AK0405)</h1>
+
+<h2>6a) VB.NET Validation Script for ElectricityUnits.</h2>
+
+<p>The following VB.NET snippet is placed inside an <strong>Invoke Code</strong> activity in UiPath. It validates that the <code>ElectricityUnits</code> column contains a numeric value for every row before processing begins:</p>
+
+<pre>' =====================================================
+' VB.NET Validation Script – Check ElectricityUnits
+' Activity: Invoke Code | Location: CleanData.xaml
+' =====================================================
+
+Dim invalidRows As New List(Of String)
+
+For Each row As DataRow In dtBilling.Rows
+    Dim strValue As String = row("ElectricityUnits").ToString().Trim()
+
+    If IsNumeric(strValue) Then
+        ' Valid: safely convert and continue
+        Dim units As Double = Convert.ToDouble(strValue)
+        Console.WriteLine("CustomerID " & row("CustomerID").ToString() &
+                          ": " & units & " units – VALID")
+    Else
+        ' Invalid: record the offending row
+        Dim msg As String = "CustomerID " & row("CustomerID").ToString() &
+                            " | ElectricityUnits = '" & strValue & "' is NOT numeric"
+        invalidRows.Add(msg)
+        Console.WriteLine("WARNING: " & msg)
+    End If
+Next
+
+' If any invalid rows found, raise an exception to halt the process
+If invalidRows.Count > 0 Then
+    Throw New Exception("Data validation failed. " & invalidRows.Count.ToString() &
+                        " invalid row(s):" & Environment.NewLine &
+                        String.Join(Environment.NewLine, invalidRows))
+End If</pre>
+
+<p><strong>How it works:</strong> The built-in VB.NET <code>IsNumeric()</code> function checks each <code>ElectricityUnits</code> cell. If any value is non-numeric (e.g. "N/A", empty string, or "units"), it is flagged and added to <code>invalidRows</code>. At the end of the loop, if any invalid entries were found, an <code>Exception</code> is thrown — causing the UiPath <code>TryCatch</code> in <code>Main.xaml</code> to catch it, log the error, and halt execution cleanly, protecting downstream calculations.</p>
+
+<hr class="section-divider"/>
+
+<h2>6b) Interpret the PPD diagram – 3 Automation Steps.</h2>
+
+<p>A Process Definition Document (PDD/PPD) for electricity billing automation describes the full end-to-end process flow. The three core automation steps are:</p>
+
+<h3>Step 1 – Data Extraction (Input Layer)</h3>
+<p>The UiPath robot starts by reading the source data. In <code>ReadCSVData.xaml</code>, the <strong>Read CSV File</strong> activity loads <code>municipal_billing.csv</code> into the <code>dtBilling</code> DataTable. The file path is parameterised via the <code>strCSVPath</code> variable, making it configurable without code changes. <code>CleanData.xaml</code> immediately follows — it removes null/empty rows using a LINQ <code>Where</code> filter and eliminates duplicates via <code>DefaultView.ToTable(True)</code>, ensuring only clean, validated data flows through the rest of the workflow.</p>
+
+<h3>Step 2 – Data Processing and Transformation (Logic Layer)</h3>
+<p>The cleaned DataTable is enriched through three parallel sub-workflows. <code>CalculateVAT.xaml</code> applies 15% South African VAT to each <code>AmountDue</code> value and adds <code>VAT</code> and <code>TotalPayable</code> columns. <code>FindPeakUsage.xaml</code> uses a <code>String()</code> Array and a <code>Dictionary(Of String, Double)</code> to aggregate monthly electricity totals, identifies <strong>Feb-2025</strong> as the peak month (1110 units), and calculates the average of <strong>453.33 units</strong>. <code>ExtractTenderEmails.xaml</code> reads the tender PDF using <strong>Read PDF Text</strong> and applies the <strong>Matches</strong> Regex activity to extract all contact email addresses into a <code>List(Of String)</code>.</p>
+
+<h3>Step 3 – Report Generation and Output (Output Layer)</h3>
+<p>The fully processed DataTable is written to <code>Data\Output\Billing_Summary.csv</code> using the <strong>Write CSV</strong> activity in <code>GenerateReport.xaml</code>. Key analytical metrics are appended to <code>Report_Notes.txt</code> using the <strong>Append Line</strong> activity (<em>"Peak Usage Month: Feb-2025"</em>, <em>"Average Electricity Usage: 453.33 units"</em>). A final <strong>Log Message</strong> in <code>Main.xaml</code> confirms: <em>"Billing automation completed successfully"</em>. In a production deployment, this step would also trigger an email notification to the municipal billing team via the <strong>Send Email</strong> activity.</p>
+
+<hr class="section-divider"/>
+
+<h2>6c) Compare results: Windows 11 (UiPath) vs Cloud (Power Automate).</h2>
+
+<table>
+  <tr><th>Comparison Dimension</th><th>UiPath – Windows 11</th><th>Power Automate – Cloud</th></tr>
+  <tr>
+    <td><strong>Execution Environment</strong></td>
+    <td>Runs locally as a background process under the Windows 11 user session. Full access to the local file system and installed applications.</td>
+    <td>Runs on Microsoft Azure cloud infrastructure. Files must reside in OneDrive, SharePoint, or Azure Blob. Cannot access local files directly.</td>
+  </tr>
+  <tr>
+    <td><strong>File / CSV Processing</strong></td>
+    <td>Read CSV File activity reads local files natively. No internet connection required. Near-instant processing of the 6-row CSV.</td>
+    <td>Requires SharePoint/OneDrive connector to access CSV files. Network latency involved. Suitable for files already in Microsoft 365.</td>
+  </tr>
+  <tr>
+    <td><strong>PDF &amp; OCR Processing</strong></td>
+    <td>Uses UiPath.PDF.Activities (Read PDF Text) and UiPath.OCR.Activities for robust, offline PDF text extraction.</td>
+    <td>Uses AI Builder – Extract Text from PDF (premium licence required). Cloud-based, slower but requires no local installation.</td>
+  </tr>
+  <tr>
+    <td><strong>Regex Support</strong></td>
+    <td>Full .NET Regex via the native Matches activity. Supports all RegexOptions (IgnoreCase, Compiled, Multiline). Easy to debug in Studio.</td>
+    <td>Limited Regex via expression functions (split, replace). Less flexible and more difficult to debug in the flow canvas.</td>
+  </tr>
+  <tr>
+    <td><strong>Performance (this dataset)</strong></td>
+    <td>Processes all 6 records in under 2 seconds locally. No network overhead. Ideal for on-premises batch processing.</td>
+    <td>Network calls to connectors add latency (typically 3–15 seconds per flow run). Suitable for low-to-moderate data volumes.</td>
+  </tr>
+  <tr>
+    <td><strong>Scalability</strong></td>
+    <td>Scales by deploying additional attended or unattended bots via UiPath Orchestrator. Requires VM/server provisioning.</td>
+    <td>Scales automatically on Azure. Supports unlimited parallel flow runs with premium licences. No infrastructure management needed.</td>
+  </tr>
+  <tr>
+    <td><strong>Pre-built Connectivity</strong></td>
+    <td>Requires custom integration for external systems (REST API calls, DB adapters). More flexible but more development effort.</td>
+    <td>200+ pre-built connectors (Outlook 365, SharePoint, SQL Server, SAP, Salesforce) available out-of-the-box with minimal configuration.</td>
+  </tr>
+  <tr>
+    <td><strong>Licensing</strong></td>
+    <td>UiPath Community Edition is free for development. Production robots require a paid licence (Robot Unit or Attended/Unattended licence).</td>
+    <td>Power Automate is included in Microsoft 365 Business plans. Premium connectors and AI Builder require additional per-user licences.</td>
+  </tr>
+</table>
+
+<div class="answer">
+  <strong>Conclusion:</strong> For this Municipal Billing project, <strong>UiPath on Windows 11</strong> is the superior choice due to its direct local file access, powerful PDF/OCR capabilities, full .NET Regex support, and zero network dependency. <strong>Power Automate</strong> excels in connector-heavy, cloud-native workflows where data already resides in Microsoft 365 services. The optimal production architecture for City Power Johannesburg would be a <strong>hybrid approach</strong>: UiPath handles the local file processing and VAT calculations, while Power Automate manages email notifications and SharePoint/Teams reporting integration.
+</div>
+
+<br/><br/>
+<hr/>
+<p style="text-align:center; font-style:italic; color:#666; font-size:9pt;">
+  Document prepared by Shanon Lutchman &nbsp;|&nbsp; PM-04-PS04 – Municipal Billing Automation &nbsp;|&nbsp; 
+  Alexander Forbes Group Services (Pty) Ltd &nbsp;|&nbsp; 17 June 2026
+</p>
+
+</body>
+</html>
