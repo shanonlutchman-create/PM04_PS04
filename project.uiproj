@@ -1,6 +1,6 @@
 {
-  "Name": "PM04_PS04",
+  "Name": "PM-04-PS04",
   "ProjectType": "Process",
-  "Description": "Blank Process",
+  "Description": "Billing",
   "MainFile": "Main.xaml"
 }

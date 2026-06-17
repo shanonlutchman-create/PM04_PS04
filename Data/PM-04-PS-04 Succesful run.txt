@@ -1,0 +1,212 @@
+04/27/2026 18:32:07 => [Trace] Debug started for file: Main
+04/27/2026 18:32:08 => [Information] PM-04-PS04 execution started
+{
+  "message": "PM-04-PS04 execution started",
+  "level": "Information",
+  "logType": "Default",
+  "timeStamp": "18:32:08",
+  "fileName": "Main",
+  "initiatedBy": "Studio",
+  "jobId": "8dc0b4be-dda1-4a29-8c0b-57fb4349ee2c",
+  "robotName": "esvissie@gmail.com-attended",
+  "machineId": 5466787,
+  "robotVersion": "26.0.192-cloud.22823",
+  "userKey": "1af587a8-6a66-454f-9a9d-d84e14562667",
+  "processVersion": "1.0.0",
+  "organizationUnitId": 7136716,
+  "businessOperationId": "681aac36645042f880fbe525b632b5fd-eb7a33878b71432ca8d4479e7f84c685"
+}
+04/27/2026 18:32:08 => [Information] Electricity Billing Automation Started
+{
+  "message": "Electricity Billing Automation Started",
+  "level": "Information",
+  "logType": "User",
+  "timeStamp": "18:32:08",
+  "fileName": "Main",
+  "jobId": "8dc0b4be-dda1-4a29-8c0b-57fb4349ee2c",
+  "robotName": "esvissie@gmail.com-attended",
+  "machineId": 5466787,
+  "robotVersion": "26.0.192-cloud.22823",
+  "userKey": "1af587a8-6a66-454f-9a9d-d84e14562667",
+  "processVersion": "1.0.0",
+  "organizationUnitId": 7136716,
+  "businessOperationId": "681aac36645042f880fbe525b632b5fd-eb7a33878b71432ca8d4479e7f84c685"
+}
+04/27/2026 18:32:09 => [Information] Starting to read CSV file: Data\Input\municipal_billing.csv
+{
+  "message": "Starting to read CSV file: Data\\Input\\municipal_billing.csv",
+  "level": "Information",
+  "logType": "User",
+  "timeStamp": "18:32:09",
+  "fileName": "ReadCSVData",
+  "jobId": "8dc0b4be-dda1-4a29-8c0b-57fb4349ee2c",
+  "robotName": "esvissie@gmail.com-attended",
+  "machineId": 5466787,
+  "robotVersion": "26.0.192-cloud.22823",
+  "userKey": "1af587a8-6a66-454f-9a9d-d84e14562667",
+  "processVersion": "1.0.0",
+  "organizationUnitId": 7136716,
+  "businessOperationId": "681aac36645042f880fbe525b632b5fd-eb7a33878b71432ca8d4479e7f84c685"
+}
+04/27/2026 18:32:09 => [Information] Loaded 6 rows
+{
+  "message": "Loaded 6 rows",
+  "level": "Information",
+  "logType": "User",
+  "timeStamp": "18:32:09",
+  "fileName": "ReadCSVData",
+  "jobId": "8dc0b4be-dda1-4a29-8c0b-57fb4349ee2c",
+  "robotName": "esvissie@gmail.com-attended",
+  "machineId": 5466787,
+  "robotVersion": "26.0.192-cloud.22823",
+  "userKey": "1af587a8-6a66-454f-9a9d-d84e14562667",
+  "processVersion": "1.0.0",
+  "organizationUnitId": 7136716,
+  "businessOperationId": "681aac36645042f880fbe525b632b5fd-eb7a33878b71432ca8d4479e7f84c685"
+}
+04/27/2026 18:32:09 => [Information] Cleaning data. Rows before: 6
+{
+  "message": "Cleaning data. Rows before: 6",
+  "level": "Information",
+  "logType": "User",
+  "timeStamp": "18:32:09",
+  "fileName": "CleanData",
+  "jobId": "8dc0b4be-dda1-4a29-8c0b-57fb4349ee2c",
+  "robotName": "esvissie@gmail.com-attended",
+  "machineId": 5466787,
+  "robotVersion": "26.0.192-cloud.22823",
+  "userKey": "1af587a8-6a66-454f-9a9d-d84e14562667",
+  "processVersion": "1.0.0",
+  "organizationUnitId": 7136716,
+  "businessOperationId": "681aac36645042f880fbe525b632b5fd-eb7a33878b71432ca8d4479e7f84c685"
+}
+04/27/2026 18:32:09 => [Information] Cleaning complete. Rows after: 6
+{
+  "message": "Cleaning complete. Rows after: 6",
+  "level": "Information",
+  "logType": "User",
+  "timeStamp": "18:32:09",
+  "fileName": "CleanData",
+  "jobId": "8dc0b4be-dda1-4a29-8c0b-57fb4349ee2c",
+  "robotName": "esvissie@gmail.com-attended",
+  "machineId": 5466787,
+  "robotVersion": "26.0.192-cloud.22823",
+  "userKey": "1af587a8-6a66-454f-9a9d-d84e14562667",
+  "processVersion": "1.0.0",
+  "organizationUnitId": 7136716,
+  "businessOperationId": "681aac36645042f880fbe525b632b5fd-eb7a33878b71432ca8d4479e7f84c685"
+}
+04/27/2026 18:32:09 => [Information] VAT calculated for all rows
+{
+  "message": "VAT calculated for all rows",
+  "level": "Information",
+  "logType": "User",
+  "timeStamp": "18:32:09",
+  "fileName": "CalculateVAT",
+  "jobId": "8dc0b4be-dda1-4a29-8c0b-57fb4349ee2c",
+  "robotName": "esvissie@gmail.com-attended",
+  "machineId": 5466787,
+  "robotVersion": "26.0.192-cloud.22823",
+  "userKey": "1af587a8-6a66-454f-9a9d-d84e14562667",
+  "processVersion": "1.0.0",
+  "organizationUnitId": 7136716,
+  "businessOperationId": "681aac36645042f880fbe525b632b5fd-eb7a33878b71432ca8d4479e7f84c685"
+}
+04/27/2026 18:32:09 => [Information] Peak month: Feb-2025 | Average usage: 453.3333333333333
+{
+  "message": "Peak month: Feb-2025 | Average usage: 453.3333333333333",
+  "level": "Information",
+  "logType": "User",
+  "timeStamp": "18:32:09",
+  "fileName": "FindPeakUsage",
+  "jobId": "8dc0b4be-dda1-4a29-8c0b-57fb4349ee2c",
+  "robotName": "esvissie@gmail.com-attended",
+  "machineId": 5466787,
+  "robotVersion": "26.0.192-cloud.22823",
+  "userKey": "1af587a8-6a66-454f-9a9d-d84e14562667",
+  "processVersion": "1.0.0",
+  "organizationUnitId": 7136716,
+  "businessOperationId": "681aac36645042f880fbe525b632b5fd-eb7a33878b71432ca8d4479e7f84c685"
+}
+04/27/2026 18:32:09 => [Trace] {"activityName":"UiPath.PDF.Activities.PDF.ReadPDFText","org":"0ec9d393-3d3f-481e-88a1-388a2f8a28f9","tenant":"7e0fb633-7766-4526-bb54-739b51bee04b","user":"esvissie@gmail.com","file":"Data\\Input\\tender_notices.pdf"}
+{
+  "message": "{\"activityName\":\"UiPath.PDF.Activities.PDF.ReadPDFText\",\"org\":\"0ec9d393-3d3f-481e-88a1-388a2f8a28f9\",\"tenant\":\"7e0fb633-7766-4526-bb54-739b51bee04b\",\"user\":\"esvissie@gmail.com\",\"file\":\"Data\\\\Input\\\\tender_notices.pdf\"}",
+  "level": "Trace",
+  "logType": "Default",
+  "timeStamp": "18:32:09",
+  "fileName": "ExtractTenderEmails",
+  "jobId": "8dc0b4be-dda1-4a29-8c0b-57fb4349ee2c",
+  "robotName": "esvissie@gmail.com-attended",
+  "machineId": 5466787,
+  "robotVersion": "26.0.192-cloud.22823",
+  "userKey": "1af587a8-6a66-454f-9a9d-d84e14562667",
+  "processVersion": "1.0.0",
+  "organizationUnitId": 7136716,
+  "businessOperationId": "681aac36645042f880fbe525b632b5fd-eb7a33878b71432ca8d4479e7f84c685"
+}
+04/27/2026 18:32:09 => [Information] Found 3 emails
+{
+  "message": "Found 3 emails",
+  "level": "Information",
+  "logType": "User",
+  "timeStamp": "18:32:09",
+  "fileName": "ExtractTenderEmails",
+  "jobId": "8dc0b4be-dda1-4a29-8c0b-57fb4349ee2c",
+  "robotName": "esvissie@gmail.com-attended",
+  "machineId": 5466787,
+  "robotVersion": "26.0.192-cloud.22823",
+  "userKey": "1af587a8-6a66-454f-9a9d-d84e14562667",
+  "processVersion": "1.0.0",
+  "organizationUnitId": 7136716,
+  "businessOperationId": "681aac36645042f880fbe525b632b5fd-eb7a33878b71432ca8d4479e7f84c685"
+}
+04/27/2026 18:32:09 => [Information] Report saved to Data\Output
+{
+  "message": "Report saved to Data\\Output",
+  "level": "Information",
+  "logType": "User",
+  "timeStamp": "18:32:09",
+  "fileName": "GenerateReport",
+  "jobId": "8dc0b4be-dda1-4a29-8c0b-57fb4349ee2c",
+  "robotName": "esvissie@gmail.com-attended",
+  "machineId": 5466787,
+  "robotVersion": "26.0.192-cloud.22823",
+  "userKey": "1af587a8-6a66-454f-9a9d-d84e14562667",
+  "processVersion": "1.0.0",
+  "organizationUnitId": 7136716,
+  "businessOperationId": "681aac36645042f880fbe525b632b5fd-eb7a33878b71432ca8d4479e7f84c685"
+}
+04/27/2026 18:32:09 => [Information] Billing automation completed successfully
+{
+  "message": "Billing automation completed successfully",
+  "level": "Information",
+  "logType": "User",
+  "timeStamp": "18:32:09",
+  "fileName": "Main",
+  "jobId": "8dc0b4be-dda1-4a29-8c0b-57fb4349ee2c",
+  "robotName": "esvissie@gmail.com-attended",
+  "machineId": 5466787,
+  "robotVersion": "26.0.192-cloud.22823",
+  "userKey": "1af587a8-6a66-454f-9a9d-d84e14562667",
+  "processVersion": "1.0.0",
+  "organizationUnitId": 7136716,
+  "businessOperationId": "681aac36645042f880fbe525b632b5fd-eb7a33878b71432ca8d4479e7f84c685"
+}
+04/27/2026 18:32:09 => [Information] PM-04-PS04 execution ended in: 00:00:01
+{
+  "message": "PM-04-PS04 execution ended",
+  "level": "Information",
+  "logType": "Default",
+  "timeStamp": "18:32:09",
+  "fileName": "Main",
+  "totalExecutionTimeInSeconds": 1,
+  "totalExecutionTime": "00:00:01",
+  "jobId": "8dc0b4be-dda1-4a29-8c0b-57fb4349ee2c",
+  "robotName": "esvissie@gmail.com-attended",
+  "machineId": 5466787,
+  "robotVersion": "26.0.192-cloud.22823",
+  "userKey": "1af587a8-6a66-454f-9a9d-d84e14562667",
+  "processVersion": "1.0.0",
+  "organizationUnitId": 7136716,
+  "businessOperationId": "681aac36645042f880fbe525b632b5fd-eb7a33878b71432ca8d4479e7f84c685"
+}
